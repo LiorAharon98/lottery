@@ -23,15 +23,23 @@ const DataProvider = ({ children }: props) => {
 
   const { t } = useTranslation();
   const setItemFromStorage = async (user: userType) => {
-    await AsyncStorage.setItem("key", JSON.stringify(user));
+    try {
+      await AsyncStorage.setItem("key", JSON.stringify(user));
+    } catch (e) {
+      console.log(e);
+    }
   };
 
   const getItemFromStorage = async () => {
-    const data = await AsyncStorage.getItem("key");
+    try {
+      const data = await AsyncStorage.getItem("key");
 
-    if (data) {
-      dispatch(userAction.signIn(JSON.parse(data)));
-      return JSON.parse(data);
+      if (data) {
+        dispatch(userAction.signIn(JSON.parse(data)));
+        return JSON.parse(data);
+      }
+    } catch (e) {
+      console.log(e);
     }
   };
 
@@ -90,7 +98,7 @@ const DataProvider = ({ children }: props) => {
     const user = { username, password };
     try {
       const userFetch = await axios.post(`${serverUrl}/sign-in`, user);
-      if(userFetch.data ==='incorrect password') return 'incorrect password'
+      if (userFetch.data === "incorrect password") return "incorrect password";
       if (userFetch.data) {
         dispatch(userAction.signIn(userFetch.data));
         return userFetch.data;
