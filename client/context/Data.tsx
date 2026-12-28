@@ -20,7 +20,7 @@ const DataProvider = ({ children }: props) => {
   const dispatch = useDispatch();
   const serverUrl =
     process.env.NODE_ENV === "development" ? process.env.EXPO_PUBLIC_LOCAL_URL : process.env.EXPO_PUBLIC_AWS_URL;
-console.log(serverUrl)
+  console.log(serverUrl);
   const { t } = useTranslation();
   const setItemFromStorage = async (user: userType) => {
     try {
@@ -35,8 +35,9 @@ console.log(serverUrl)
       const data = await AsyncStorage.getItem("key");
 
       if (data) {
-        dispatch(userAction.signIn(JSON.parse(data)));
-        return JSON.parse(data);
+        const parseData =  JSON.parse(data);
+        dispatch(userAction.signIn(parseData));
+        return parseData;
       }
     } catch (e) {
       console.log(e);
@@ -49,7 +50,7 @@ console.log(serverUrl)
 
   const userEarnedLottery = async (user: any, username: string, number: number) => {
     const allLottery = await fetchAllLottery();
-    if (user?.latestWin.date === allLottery[0].lotteryDate) {
+    if (user?.latestWin?.date === allLottery[0].lotteryDate) {
       return;
     }
     const userToFetch = { username, number, date: allLottery[0].lotteryDate };
@@ -120,7 +121,7 @@ console.log(serverUrl)
   };
   const logOut = async () => {
     dispatch(userAction.logOut());
-    AsyncStorage.removeItem("key");
+    await AsyncStorage.removeItem("key");
   };
   const localImageUpload = async (username: string) => {
     let result = await ImagePicker.launchImageLibraryAsync({
@@ -131,7 +132,7 @@ console.log(serverUrl)
     });
 
     if (!result.canceled && result.assets && result.assets.length > 0) {
-      uploadImageToFirebase(username, result.assets[0].uri);
+      await uploadImageToFirebase(username, result.assets[0].uri);
     }
   };
 
