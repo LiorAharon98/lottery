@@ -1,6 +1,5 @@
-import { StyleSheet, Text, View,Linking } from "react-native";
+import { StyleSheet, Text, View,Linking,Modal } from "react-native";
 import React, { useState } from "react";
-import Modal from "react-native-modal";
 import Button from "../button/Button";
 import { useDataProvider } from "../../context/Data";
 import { useSelector } from "react-redux";
@@ -18,7 +17,7 @@ const ConnectBank = () => {
   }
   return (
     <>
-      <Modal isVisible={toggleModal}>
+      <Modal visible={toggleModal}>
         <View style={styles.container}>
           <Text style={styles.text}>{changeLanguage('to connect this user to Bank you have to register to Bank and identical username as this username')}</Text>
 

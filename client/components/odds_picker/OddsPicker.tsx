@@ -1,5 +1,4 @@
-import { StyleSheet, View, Text, ScrollView } from "react-native";
-import Modal from "react-native-modal";
+import { StyleSheet, View, Text, ScrollView, Modal } from "react-native";
 interface props {
   changeLoopNum: (e: number) => void;
   toggle: boolean;
@@ -13,7 +12,7 @@ const OddsPicker = ({ changeLoopNum, toggle, closeToggle }: props) => {
   };
   return (
     <>
-      <Modal backdropOpacity={0.95} backdropColor="white" isVisible={toggle}>
+      <Modal backdropColor="white" visible={toggle}>
         <View style={styles.container}>
           <ScrollView style={styles.text_container}>
             {text.map((current) => (

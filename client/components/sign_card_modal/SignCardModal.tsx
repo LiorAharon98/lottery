@@ -1,19 +1,16 @@
-import { ActivityIndicator, Pressable, StyleSheet, Text, View } from "react-native";
-import Modal from "react-native-modal";
+import { ActivityIndicator, Pressable, StyleSheet, View, Modal } from "react-native";
 import { useDataProvider } from "../../context/Data";
 
-interface props{
-    toggle : boolean,
-    onToggleModal : ()=>void
+interface props {
+  toggle: boolean;
+  onToggleModal: () => void;
 }
-const SignCardModal = ({toggle,onToggleModal} : props) => {
-  const { changeLanguage} = useDataProvider();
- 
+const SignCardModal = ({ toggle, onToggleModal }: props) => {
+  const { changeLanguage } = useDataProvider();
 
- 
   return (
     <>
-      <Modal backdropColor="white" backdropOpacity={0.8} isVisible={toggle}>
+      <Modal backdropColor="white" visible={toggle}>
         <Pressable style={styles.pressable_container} onPress={onToggleModal}>
           <View style={styles.container}>
             <ActivityIndicator size={"large"} color="rgb(55, 185, 255)" />

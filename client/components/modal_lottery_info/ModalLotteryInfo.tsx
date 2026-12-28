@@ -1,6 +1,4 @@
-import { Pressable, StyleSheet, Text, View } from "react-native";
-import React from "react";
-import Modal from "react-native-modal"
+import { Pressable, StyleSheet, Text, View,Modal } from "react-native";
 import { useDataProvider } from "../../context/Data";
 
 interface props {
@@ -13,7 +11,7 @@ const ModalLotteryInfo = ({toggle ,onModalToggle}: props) => {
   const lotteryInfo = [20, 200, 500, 5000, 100000, 1000000];
   return (
 
- <Modal  isVisible={toggle ==='info'}>
+ <Modal  visible={toggle ==='info'}>
   <Pressable style={{height :'95%',width:'100%' , justifyContent:'center'}} onPress={onModalToggle.bind(this,'')}>
 
     <View style={styles.modal_info_container}>

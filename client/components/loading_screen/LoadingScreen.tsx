@@ -1,26 +1,24 @@
-import { ActivityIndicator, Pressable, StyleSheet, Text, View } from "react-native";
-import Modal from "react-native-modal";
+import { ActivityIndicator, Pressable, StyleSheet, Text, View, Modal } from "react-native";
 import { useDataProvider } from "../../context/Data";
-import { useState,useEffect } from "react";
+import { useState, useEffect } from "react";
 
 const LoadingScreen = () => {
   const [toggleModal, setToggleModal] = useState<boolean>(false);
-  const { changeLanguage,fetchAllLottery } = useDataProvider();
-  const handleFunc = async()=>{
- setToggleModal(true)
- await fetchAllLottery()
- setToggleModal(false)
-
-  }
+  const { changeLanguage, fetchAllLottery } = useDataProvider();
+  const handleFunc = async () => {
+    setToggleModal(true);
+    await fetchAllLottery();
+    setToggleModal(false);
+  };
   useEffect(() => {
     handleFunc();
   }, []);
-  const onToggleModal= ()=>{
-    setToggleModal(true)
-  }
+  const onToggleModal = () => {
+    setToggleModal(true);
+  };
   return (
     <>
-      <Modal backdropOpacity={0.9} backdropColor="white" isVisible={toggleModal}>
+      <Modal visible={toggleModal}>
         <Pressable style={styles.pressable_container} onPress={onToggleModal}>
           <View style={styles.container}>
             <ActivityIndicator size={"large"} color="rgb(55, 103, 255)" />

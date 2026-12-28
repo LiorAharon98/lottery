@@ -1,21 +1,20 @@
-import { Pressable, StyleSheet, Text, View } from "react-native";
-import Modal, { GestureResponderEvent } from "react-native-modal";
+import { Pressable, StyleSheet, Text, View,Modal } from "react-native";
 import Button from "../button/Button";
 import { useDataProvider } from "../../context/Data";
 import { lotteryType } from "../../types/type";
 import { useSelector } from "react-redux";
 interface props {
-  pressHandler: (e: GestureResponderEvent) => void;
+  pressHandler: (e: any) => void;
   userLotteryNumArr?: lotteryType[][];
   info: string;
-  closeModal?: (e: GestureResponderEvent) => void;
+  closeModal?: (e: any) => void;
 }
 const ModalInfo = ({ pressHandler, userLotteryNumArr, info, closeModal }: props) => {
-  const { toggle } = useSelector((state) => state.modal);
+  const { toggle } = useSelector((state) => state?.modal);
   const { changeLanguage } = useDataProvider();
 
   return (
-    <Modal isVisible={toggle}>
+    <Modal visible={toggle}>
       <Pressable style={styles.container} onPress={closeModal}>
         {info === "choose-lottery-info" && (
           <View style={styles.modal_container}>

@@ -1,8 +1,8 @@
-import { StyleSheet, Text, View, Pressable } from "react-native";
+import { StyleSheet, Text, View, Pressable,Modal } from "react-native";
 import React, { useState } from "react";
 import { useTranslation } from "react-i18next";
 import FooterTag from "../footer_tag/FooterTag";
-import Modal from "react-native-modal";
+
 import FontAwesome6 from "@expo/vector-icons/FontAwesome6";
 import { useDataProvider } from "../../context/Data";
 import CountryFlag from "react-native-country-flag";
@@ -23,7 +23,7 @@ const LanguageChange = () => {
   const languageLabel = [{ label: "english" }, { label: "hebrew" }];
   return (
     <>
-      <Modal isVisible={toggleModal}>
+      <Modal visible={toggleModal}>
         <View style={styles.modal_container}>
           {languageLabel.map((label) => (
             <Pressable

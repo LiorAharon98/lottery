@@ -1,5 +1,4 @@
-import { StyleSheet, View, Pressable, Text } from "react-native";
-import Modal from "react-native-modal";
+import { StyleSheet, View, Pressable, Text,Modal } from "react-native";
 import { Table, Row, Rows } from "react-native-table-component";
 import { useDataProvider } from "../../context/Data";
 import { currentLottery, columType } from "../../types/type";
@@ -32,7 +31,7 @@ const ModalLottery2 = ({ countGuessAndPrizes, activateModal,onModalToggle }: pro
     onModalToggle('')
  }
   return (
-    <Modal isVisible={activateModal ==='compare'}>
+    <Modal visible={activateModal ==='compare'}>
       <Pressable onPress={closeModal}>
         <View style={styles.page_container}>
           <View style={styles.container}>

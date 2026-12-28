@@ -1,18 +1,17 @@
 import { StyleSheet, Text, Pressable } from "react-native";
 import React from "react";
-import { GestureResponderEvent } from "react-native-modal";
 import { useDataProvider } from "../../context/Data";
 
 interface props {
   children: React.ReactNode;
   backgroundColor?: string;
   text: string;
-  onPress: (e: GestureResponderEvent) => void;
+  onPress: (e: any) => void;
   height?: number;
   width?: number;
-  textColor?: string
+  textColor?: string;
 }
-const UserOptionIcon = ({ children, text, onPress, height, width, backgroundColor,textColor }: props) => {
+const UserOptionIcon = ({ children, text, onPress, height, width, backgroundColor, textColor }: props) => {
   const { changeLanguage } = useDataProvider();
   return (
     <Pressable
@@ -23,7 +22,7 @@ const UserOptionIcon = ({ children, text, onPress, height, width, backgroundColo
       ]}
     >
       {children}
-      <Text style={[styles.text, {color :textColor ==='black' ? 'black' : 'white'}]}>{changeLanguage(text)}</Text>
+      <Text style={[styles.text, { color: textColor === "black" ? "black" : "white" }]}>{changeLanguage(text)}</Text>
     </Pressable>
   );
 };

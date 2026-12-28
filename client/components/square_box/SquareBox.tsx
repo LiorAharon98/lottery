@@ -1,12 +1,11 @@
 import { StyleSheet, Text, View, Pressable } from "react-native";
 import React, { ReactNode } from "react";
 import { LinearGradient } from "expo-linear-gradient";
-import { GestureResponderEvent } from "react-native-modal";
 import { Link } from "@react-navigation/native";
 import { useDataProvider } from "../../context/Data";
 interface props {
   children: ReactNode;
-  onPress?: (e: GestureResponderEvent) => void;
+  onPress?: (e: any) => void;
 }
 const SquareBox = ({ children, onPress }: props) => {
   const { changeLanguage } = useDataProvider();

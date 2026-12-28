@@ -1,5 +1,4 @@
-import { StyleSheet, View, Pressable, Text } from "react-native";
-import Modal from "react-native-modal";
+import { StyleSheet, View, Pressable, Text, Modal } from "react-native";
 import { Table, Row, Rows } from "react-native-table-component";
 import { useDataProvider } from "../../context/Data";
 import { currentLottery, columType, userType } from "../../types/type";
@@ -14,7 +13,7 @@ interface props {
 const ModalLottery = ({ countGuessAndPrizes, randomLotteryNumbers }: props) => {
   const { changeLanguage, userEarnedLottery } = useDataProvider();
   const [isWon, setIsWon] = useState<boolean>(false);
-    const userSelector = useSelector((state: RootState) => state.user);
+  const userSelector = useSelector((state: RootState) => state.user);
 
   const rows = [changeLanguage("Column"), changeLanguage("Guess"), changeLanguage("Prize"), changeLanguage("Special")];
   const columns = [
@@ -36,7 +35,7 @@ const ModalLottery = ({ countGuessAndPrizes, randomLotteryNumbers }: props) => {
       await userEarnedLottery(
         userSelector,
         userSelector.username,
-        countGuessAndPrizes.firstColumn.prize + countGuessAndPrizes.secondColumn.prize
+        countGuessAndPrizes.firstColumn.prize + countGuessAndPrizes.secondColumn.prize,
       );
       return setIsWon(true);
     }
@@ -48,7 +47,7 @@ const ModalLottery = ({ countGuessAndPrizes, randomLotteryNumbers }: props) => {
     setIsWon(false);
   };
   return (
-    <Modal isVisible={isWon}>
+    <Modal visible={isWon}>
       <Pressable onPress={closeModal}>
         <View style={styles.page_container}>
           <View style={styles.container}>
