@@ -19,8 +19,7 @@ export const DataContext = createContext<any>({});
 const DataProvider = ({ children }: props) => {
   const dispatch = useDispatch();
   const serverUrl =
-    process.env.NODE_ENV === "development" ? process.env.EXPO_PUBLIC_LOCAL_URL : process.env.EXPO_PUBLIC_AWS_URL;
-  console.log(serverUrl);
+    process.env.NODE_ENV === "development" ? process.env.EXPO_PUBLIC_LOCAL_URL : process.env.EXPO_PUBLIC_SERVER_URL;
   const { t } = useTranslation();
   const setItemFromStorage = async (user: userType) => {
     try {
@@ -35,7 +34,7 @@ const DataProvider = ({ children }: props) => {
       const data = await AsyncStorage.getItem("key");
 
       if (data) {
-        const parseData =  JSON.parse(data);
+        const parseData = JSON.parse(data);
         dispatch(userAction.signIn(parseData));
         return parseData;
       }
@@ -49,24 +48,28 @@ const DataProvider = ({ children }: props) => {
   };
 
   const userEarnedLottery = async (user: any, username: string, number: number) => {
-    const allLottery = await fetchAllLottery();
-    if (user?.latestWin?.date === allLottery[0].lotteryDate) {
-      return;
-    }
-    const userToFetch = { username, number, date: allLottery[0].lotteryDate };
-    const response = await axios.put(`${serverUrl}/lottery-page`, userToFetch);
-    dispatch(userAction.earnedMoney(response.data));
-    if (user?.bank) {
-      let fetchUser = { username, number };
+    try {
+      const allLottery = await fetchAllLottery();
+      if (user?.latestWin?.date === allLottery[0].lotteryDate) {
+        return;
+      }
+      const userToFetch = { username, number, date: allLottery[0].lotteryDate };
+      const response = await axios.put(`${serverUrl}/lottery-page`, userToFetch);
+      dispatch(userAction.earnedMoney(response.data));
+      if (user?.bank) {
+        let fetchUser = { username, number };
 
-      await axios.put(`${process.env.EXPO_PUBLIC_AWS_BANK_URL}/user/lottery-win`, fetchUser);
+        await axios.put(`${process.env.EXPO_PUBLIC_SERVER_BANK_URL}/user/lottery-win`, fetchUser);
+      }
+    } catch (e) {
+      console.log(e);
     }
   };
 
   const hasBankAccount = async (username: string) => {
     const user = { username };
 
-    const response = await axios.post(`${process.env.EXPO_PUBLIC_AWS_BANK_URL}/user/lottery`, user);
+    const response = await axios.post(`${process.env.EXPO_PUBLIC_SERVER_BANK_URL}/user/lottery`, user);
     if (response.data) {
       await axios.put(`${serverUrl}/user/bank`, user);
       dispatch(userAction.addBank());

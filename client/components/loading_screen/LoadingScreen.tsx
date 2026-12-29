@@ -6,9 +6,14 @@ const LoadingScreen = () => {
   const [toggleModal, setToggleModal] = useState<boolean>(false);
   const { changeLanguage, fetchAllLottery } = useDataProvider();
   const handleFunc = async () => {
-    setToggleModal(true);
-    await fetchAllLottery();
-    setToggleModal(false);
+    try {
+      setToggleModal(true);
+      await fetchAllLottery();
+      setToggleModal(false);
+    } catch (e) {
+      setToggleModal(false);
+      alert('Server error')
+    }
   };
   useEffect(() => {
     handleFunc();
